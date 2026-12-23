@@ -1,0 +1,358 @@
+/* A compact workspace keeps the question, note and next action together. */
+main:has(.live) {
+  margin-top: 16px;
+}
+.live-head {
+  margin-bottom: 16px;
+}
+.live-grid {
+  display: grid;
+  grid-template-columns: 256px minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+.sections {
+  position: sticky;
+  top: 16px;
+  max-height: calc(100dvh - 32px);
+  overflow: auto;
+  padding: 8px;
+}
+.sections button,
+.past,
+.starter {
+  width: 100%;
+  border: 0;
+  text-align: left;
+  justify-content: start;
+}
+.sections button {
+  padding: 8px;
+}
+.sections .section-title {
+  font-size: 14px;
+  font-weight: 600;
+}
+.section-title small {
+  flex: none;
+  white-space: nowrap;
+  font-size: 12px;
+}
+.section-title small:last-child {
+  margin-left: auto;
+}
+.section-title[aria-pressed='true'],
+.section-title[aria-pressed='true'] small {
+  color: var(--green);
+}
+.sections .thread {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  padding-left: 24px;
+  margin-bottom: 8px;
+}
+.thread span,
+.past span,
+.past small {
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.thread[aria-current='true'] {
+  background: var(--mint);
+  color: var(--green);
+}
+.thread[aria-current='true'] span {
+  font-weight: 650;
+}
+.sections details {
+  padding: 8px 8px 0;
+  border-top: 1px solid var(--line);
+  margin-top: 8px;
+  color: var(--muted);
+}
+.sections summary {
+  font-weight: 450;
+  font-size: 13px;
+}
+.toggle-nav {
+  display: none;
+}
+.conversation {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.current,
+.suggestions {
+  padding: 16px;
+}
+.live .meta {
+  justify-content: start;
+  min-height: 24px;
+}
+.live .meta > :last-child:not(:first-child) {
+  margin-left: auto;
+}
+.live .meta > span:has(svg) {
+  color: var(--green);
+}
+.live .link {
+  min-height: 32px;
+  font-size: 13px;
+  padding: 0 8px;
+}
+.live-head .link,
+.live-head .nav-control {
+  font-size: 14px;
+  min-height: 32px;
+}
+.live svg {
+  width: 16px;
+  height: 16px;
+}
+.current h2 {
+  font-size: 20px;
+  margin-top: 8px;
+}
+.current p svg,
+.suggestions h3 svg {
+  color: var(--muted);
+  margin-right: 4px;
+}
+.notes-meta,
+.live .foot,
+.manual-line {
+  margin-top: 8px;
+}
+.live .current > textarea {
+  margin-top: 16px;
+}
+.live textarea {
+  height: clamp(112px, 15vh, 176px);
+  min-height: 88px;
+  font-size: 16px;
+  line-height: 1.6;
+}
+.live .foot .flex {
+  flex: 1;
+  min-width: 0;
+}
+.live .foot details[open] {
+  width: 100%;
+}
+.live .foot summary {
+  color: var(--green);
+  font-size: 13px;
+  padding: 0;
+  line-height: 32px;
+}
+.live .foot select {
+  max-width: min(100%, 192px);
+  font-size: 13px;
+}
+.live .manual-line textarea {
+  min-height: 40px;
+  height: 40px;
+  margin: 0;
+  font-size: 14px;
+  line-height: 22px;
+  flex: 1;
+}
+.manual-line button {
+  min-height: 40px;
+}
+.manual-line button:enabled {
+  color: var(--green);
+}
+.moves {
+  justify-content: end;
+}
+.starter {
+  margin-top: 8px;
+  background: var(--canvas);
+  font-size: 15px;
+  padding: 16px;
+  gap: 16px;
+}
+.starter small {
+  white-space: nowrap;
+  color: var(--green);
+}
+.starter svg {
+  margin-left: auto;
+}
+.past {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+  gap: 16px;
+  padding: 8px 16px;
+  border: 1px solid var(--line);
+}
+.choice {
+  width: 100%;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 8px;
+  text-align: left;
+  font-size: 15px;
+  line-height: 1.5;
+  padding: 8px;
+  margin-top: 8px;
+  font-weight: 450;
+}
+.choice[aria-pressed='true'] {
+  background: var(--canvas);
+  color: var(--ink);
+  font-weight: 600;
+}
+.choice span {
+  background: var(--mint);
+  font-size: 13px;
+  padding: 0 8px;
+  line-height: 24px;
+  border-radius: 6px;
+  font-weight: 550;
+}
+.choice[aria-pressed='true'] span {
+  background: var(--green);
+  color: white;
+}
+.suggested,
+.follow-actions {
+  margin-top: 8px;
+}
+.follow-actions .flex:last-child {
+  flex-wrap: wrap;
+  margin-left: auto;
+}
+.follow-actions details[open] {
+  width: 100%;
+}
+.follow-actions summary {
+  font-size: 13px;
+  color: var(--green);
+}
+@media (max-width: 900px) {
+  .live-grid {
+    grid-template-columns: 208px minmax(0, 1fr);
+  }
+  .sections .section-title {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 700px) {
+  main:has(.live) {
+    margin-top: 8px;
+  }
+  .live-grid {
+    display: block;
+  }
+  .live-head {
+    justify-content: flex-start;
+    margin-bottom: 8px;
+    font-size: 13px;
+  }
+  .live-head > .flex {
+    display: contents;
+  }
+  .live-head .link,
+  .live-head .nav-control {
+    font-size: 13px;
+    padding: 0;
+    gap: 4px;
+  }
+  .toggle-nav {
+    display: flex;
+    width: 100%;
+    margin-bottom: 8px;
+    justify-content: space-between;
+    font-size: 13px;
+  }
+  .toggle-nav span {
+    color: var(--green);
+  }
+  .toggle-nav[aria-expanded='true'] svg {
+    transform: rotate(90deg);
+  }
+  .sections:not(.expanded) {
+    display: none;
+  }
+  .sections {
+    position: static;
+    max-height: 45dvh;
+    margin-bottom: 8px;
+  }
+  .current h2 {
+    font-size: 18px;
+  }
+  .conversation {
+    gap: 8px;
+  }
+  .moves button,
+  .live .primary {
+    padding-inline: 8px;
+  }
+  .live .manual-line textarea {
+    font-size: 16px;
+  }
+}
+@media (max-width: 485px) {
+  .live .foot .flex {
+    flex: auto;
+  }
+  .generate {
+    margin-left: auto;
+  }
+}
+
+/* Keep the note stationary when a short group of suggestions arrives on a laptop.
+   Let longer text wrap and grow naturally instead of truncating interview content. */
+@media (min-width: 701px) and (max-height: 850px) {
+  main:has(.live) {
+    margin-top: 8px;
+  }
+  .live-head {
+    margin-bottom: 8px;
+  }
+  .conversation {
+    gap: 8px;
+  }
+  .past,
+  .live .primary,
+  .choice {
+    min-height: 32px;
+    padding: 0 16px;
+  }
+  .current,
+  .suggestions {
+    padding: 8px 16px;
+  }
+  .current h2 {
+    font-size: 18px;
+  }
+  .current > p {
+    font-size: 13px;
+  }
+  .live .current > textarea {
+    height: 96px;
+    margin-top: 8px;
+  }
+  .suggestions {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 8px;
+    align-items: center;
+  }
+  .manual-line {
+    margin-top: 0;
+  }
+  .suggested {
+    grid-column: 1 / -1;
+    margin-top: 0;
+  }
+  .choice {
+    padding-inline: 8px;
+  }
+}

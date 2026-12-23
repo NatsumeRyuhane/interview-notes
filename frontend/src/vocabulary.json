@@ -1,0 +1,31 @@
+{
+  "version": "v1",
+  "types": {
+    "knowledge": "专业知识",
+    "project": "项目经历",
+    "behavioral": "行为面试",
+    "situational": "情境假设",
+    "case": "案例分析",
+    "motivation": "求职动机"
+  },
+  "tags": {
+    "personal_contribution": "个人贡献",
+    "problem_definition": "问题识别",
+    "concept_understanding": "原理理解",
+    "implementation": "实现细节",
+    "decision_rationale": "决策依据",
+    "failure_analysis": "失效分析",
+    "metric_definition": "指标口径",
+    "outcome_validation": "效果验证",
+    "initiative": "主动性",
+    "user_orientation": "用户意识",
+    "collaboration": "协作沟通",
+    "influence": "影响力",
+    "accountability": "责任承担",
+    "continuous_improvement": "持续改进",
+    "resilience": "困难应对",
+    "reflection_learning": "反思学习",
+    "role_motivation": "岗位动机",
+    "work_expectations": "工作预期"
+  }
+}

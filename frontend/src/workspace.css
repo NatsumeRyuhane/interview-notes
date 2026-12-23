@@ -1,0 +1,224 @@
+/* Keep native form semantics and keyboard controls, including in older browsers. */
+select {
+  appearance: none;
+  padding-right: 40px;
+  background: white url('./chevron-down.svg') right 16px center / 16px 16px no-repeat;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
+}
+select:hover:not(:focus) {
+  border-color: #919191;
+}
+@supports (appearance: base-select) {
+  select,
+  ::picker(select) {
+    appearance: base-select;
+  }
+  select::picker-icon {
+    display: none;
+  }
+  select {
+    align-items: center;
+    overflow: hidden;
+  }
+  select:open {
+    border-color: var(--green);
+    background-image: url('./chevron-up.svg');
+  }
+  ::picker(select) {
+    margin-block: 4px;
+    padding: 4px;
+    min-width: anchor-size(width);
+    width: max-content;
+    max-width: min(480px, 100vw - 32px);
+    max-height: min(384px, 55vh);
+    overscroll-behavior: contain;
+    font: inherit;
+    font-size: 14px;
+    color: var(--ink);
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgb(0 0 0 / 10%);
+  }
+  select option {
+    padding: 8px 16px;
+    gap: 8px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    min-height: 36px;
+    border-radius: 8px;
+  }
+  select option:checked {
+    font-weight: 600;
+    color: var(--green);
+  }
+  select option:is(:hover, :focus-visible) {
+    background: var(--canvas);
+    outline-offset: -2px;
+  }
+  select option::checkmark {
+    order: 1;
+    margin-left: auto;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    select:open::picker(select) {
+      animation: reveal 120ms ease-out;
+    }
+  }
+}
+@media (forced-colors: active) {
+  select {
+    appearance: auto;
+  }
+}
+
+.recent,
+.rail-toggle {
+  display: none;
+}
+@media (min-width: 1200px) {
+  #root:has(.workspace-nav) {
+    --rail: 216px;
+    padding-left: var(--rail);
+  }
+  #root:has(.compact) {
+    --rail: 80px;
+  }
+  header:has(.workspace-nav) {
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: var(--rail);
+    border: 0;
+    border-right: 1px solid var(--line);
+    z-index: 3;
+  }
+  header:has(.workspace-nav) + main {
+    width: min(clamp(1088px, 72vw, 1344px), 100% - 48px);
+  }
+  .bar:has(.workspace-nav) {
+    height: 100dvh;
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: start;
+    padding: 24px 16px 16px;
+    gap: 24px;
+  }
+  .bar .brand:has(+ .workspace-nav) {
+    margin-inline: 8px;
+  }
+  .workspace-nav,
+  .bar:has(.workspace-nav) > .flex {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+  .bar .workspace-nav .nav-control,
+  .bar:has(.workspace-nav) > .flex > button,
+  .recent .nav-control {
+    justify-content: start;
+    border: 0;
+    border-radius: 8px;
+    min-height: 40px;
+    padding: 8px;
+    color: var(--muted);
+    font-weight: 400;
+  }
+  .workspace-nav .nav-control::after {
+    content: none;
+  }
+  .bar .workspace-nav .nav-control[aria-current],
+  .bar .workspace-nav .nav-control:hover,
+  .bar .recent .nav-control:is([aria-current], :hover) {
+    background: var(--canvas);
+    color: var(--green);
+  }
+  .bar .workspace-nav .nav-control[aria-current] {
+    font-weight: 650;
+  }
+  .bar .workspace-nav .nav-control[aria-current]::before {
+    content: '';
+    position: absolute;
+    inset: 8px auto 8px -8px;
+    width: 3px;
+    border-radius: 3px;
+    background: currentColor;
+  }
+  .bar .recent .nav-control[aria-current] {
+    font-weight: 550;
+    background: transparent;
+  }
+  .recent {
+    display: grid;
+    overflow: auto;
+    gap: 8px;
+    border-top: 1px solid var(--line);
+    padding-top: 16px;
+    align-content: start;
+  }
+  .recent > small {
+    padding-left: 8px;
+  }
+  .recent .nav-control {
+    min-width: 0;
+    color: var(--ink);
+  }
+  .recent .nav-control span {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .recent .nav-control small {
+    margin-left: auto;
+    flex: none;
+  }
+  .bar:has(.workspace-nav) > .flex {
+    flex: none;
+    margin: auto 0 0;
+    border-top: 1px solid var(--line);
+    padding-top: 16px;
+  }
+  .bar:has(.workspace-nav) .user {
+    order: 1;
+    color: var(--ink);
+  }
+  .bar .user small {
+    margin-left: auto;
+  }
+  .rail-toggle {
+    display: flex;
+  }
+  .compact .brand,
+  .compact .bar > .flex > button {
+    font-size: 0;
+    gap: 0;
+    justify-content: center;
+  }
+  .compact .recent,
+  .compact .user small {
+    display: none;
+  }
+  .compact .workspace-nav .nav-control {
+    flex-direction: column;
+    font-size: 12px;
+    padding-inline: 0;
+    gap: 4px;
+  }
+}
+@media (max-width: 650px) {
+  .filters select,
+  .review select {
+    padding-right: 32px;
+    background-position: right 8px center;
+  }
+}
+
+/* Long excerpts need ellipsis, including when a browser's base-select
+   renders the selected value as an anonymous flex item. */
+select[aria-label='追问所据笔记'],
+select[aria-label='按问题串回看'] {
+  appearance: none;
+}

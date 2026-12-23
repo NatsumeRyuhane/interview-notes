@@ -1,0 +1,11 @@
+**
+!frontend/index.html
+!frontend/package.json
+!frontend/package-lock.json
+!frontend/tsconfig.json
+!frontend/vite.config.ts
+!frontend/src/**/*.ts
+!frontend/src/**/*.tsx
+!frontend/src/**/*.json
+!frontend/src/**/*.css
+!frontend/src/**/*.svg

@@ -1,0 +1,323 @@
+/* Generation never scrolls a live note or steals focus when the reply arrives. */
+.generation-wait {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  background: var(--canvas);
+  padding: 16px;
+  margin-top: 16px;
+  border-radius: 12px;
+  font-size: 14px;
+}
+.suggested .generation-wait {
+  padding: 8px;
+  margin-top: 8px;
+}
+.generation-wait small {
+  display: block;
+  color: var(--muted);
+}
+.generation-wait [role='timer'] {
+  color: var(--muted);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.generation-wait svg,
+.live .save-status svg {
+  color: var(--green);
+}
+.sync-status,
+.save-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+.live .save-status svg,
+.live .sync-status svg {
+  width: 14px;
+  height: 14px;
+}
+.online-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--green);
+}
+
+/* Bound the save action to the preview only, below the sticky section heading. */
+.outline-preview .selection-footer {
+  position: sticky;
+  bottom: 0;
+  background: white;
+  padding: 8px 0;
+  border-top: 1px solid var(--line);
+  z-index: 2;
+  gap: 8px;
+  margin-top: 16px;
+}
+.outline-preview :is(input, summary, button) {
+  scroll-margin-bottom: 80px;
+}
+.outline-preview .selection-footer button {
+  flex: none;
+}
+.live .jump-suggestions {
+  gap: 4px;
+  font-size: 13px;
+}
+@media (max-width: 650px) {
+  .outline-preview .selection-footer button {
+    padding-inline: 8px;
+  }
+  .outline-preview .selection-footer svg {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .waiting-icon {
+    animation: wait-turn 1s linear infinite;
+  }
+  .generation-wait,
+  .save-status svg:not(.waiting-icon) {
+    animation: status-arrival 160ms ease-out;
+  }
+}
+@keyframes wait-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes status-arrival {
+  from {
+    opacity: 0;
+  }
+}
+.live .suggested {
+  scroll-margin-bottom: 16px;
+}
+.live .lite.generate {
+  min-height: 32px;
+  padding-block: 0;
+}
+@media (max-width: 485px) {
+  .live .jump-suggestions {
+    padding-inline: 0;
+  }
+  .live .lite.generate {
+    padding-inline: 8px;
+  }
+  .live .lite.generate svg {
+    display: none;
+  }
+}
+@media (max-width: 650px) {
+  .live .suggested {
+    scroll-margin-bottom: 56px;
+  }
+  .follow-actions .flex:last-child {
+    justify-content: flex-end;
+  }
+  .follow-actions .flex:last-child > small {
+    flex-basis: 100%;
+  }
+}
+
+/* Use the available width to compare alternatives within a section. */
+.section-jump {
+  width: 136px;
+  flex: none;
+}
+.outline-preview .selection-footer small {
+  margin-left: auto;
+  margin-right: 8px;
+}
+.outline-loading {
+  display: none;
+}
+@media (min-width: 960px) {
+  .prepare .outline section,
+  .prepare .outline-loading {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 16px;
+  }
+  .prepare .outline section > :not(article),
+  .prepare .outline section > article:only-of-type {
+    grid-column: 1 / -1;
+  }
+  .prepare .outline article {
+    min-width: 0;
+  }
+  .outline-loading > div {
+    display: grid;
+    gap: 8px;
+    margin-top: 16px;
+    padding: 16px;
+    background: var(--canvas);
+    border-radius: 16px;
+  }
+  .outline-loading > div::before,
+  .outline-loading > div::after {
+    content: '';
+    display: block;
+    background: var(--line);
+    height: 8px;
+    border-radius: 6px;
+  }
+  .outline-loading > div::before {
+    width: 32%;
+  }
+  .outline-loading > div::after {
+    width: 80%;
+  }
+}
+@media (max-width: 650px) {
+  .outline-preview .selection-footer .section-jump,
+  .selection-footer .question-count {
+    display: none;
+  }
+  .outline-preview .selection-footer small {
+    margin: 0;
+  }
+}
+.live .recorders {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+.live .other-records summary {
+  font-size: 13px;
+  color: var(--green);
+}
+.live .other-records .source {
+  background: var(--canvas);
+  padding: 8px 16px;
+  border-radius: 8px;
+  color: var(--ink);
+}
+.live .other-records strong {
+  font-size: 13px;
+  font-weight: 550;
+  color: var(--muted);
+}
+.live .suggested .choice {
+  grid-template-columns: auto minmax(0, 1fr) 16px;
+}
+.live .chosen-mark {
+  color: var(--green);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .live .chosen-mark,
+  .live .recorders,
+  .live .other-records[open] .source {
+    animation: status-arrival 160ms ease-out;
+  }
+  .outline-loading > div {
+    animation: outline-pulse 1.6s ease-in-out infinite alternate;
+  }
+  .outline-loading > div + div {
+    animation-delay: 160ms;
+  }
+}
+@keyframes outline-pulse {
+  from {
+    opacity: 0.5;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@media (min-width: 960px) and (max-height: 850px) {
+  .live .other-records summary {
+    padding-block: 0;
+    line-height: 24px;
+  }
+  .live .other-records .source {
+    margin: 0;
+    padding: 0 8px;
+  }
+  .live .foot select {
+    min-height: 32px;
+    padding-block: 0;
+  }
+}
+
+/* Show which recorder supplies the next suggestion, even when the excerpt is long. */
+.live .note-source {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  max-width: 100%;
+}
+.live .note-source small {
+  white-space: nowrap;
+}
+.live .note-source select {
+  margin: 0;
+  width: 192px;
+}
+.source-change {
+  display: block;
+  grid-column: 1 / -1;
+  margin-top: 8px;
+}
+.live .earlier {
+  min-width: 0;
+}
+.live .earlier summary {
+  line-height: 32px;
+  padding: 0 16px;
+  color: var(--muted);
+}
+.live .earlier .past {
+  margin-top: 8px;
+}
+.live .past span svg {
+  color: var(--green);
+}
+@media (min-width: 960px) {
+  .live .live-head {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background: var(--canvas);
+    padding-block: 8px;
+    margin-block: -8px 8px;
+  }
+  .live .sections {
+    top: 56px;
+    max-height: calc(100dvh - 72px);
+  }
+  .live .conversation :is(.current, .past, textarea, summary, .suggested) {
+    scroll-margin-top: 56px;
+  }
+}
+@media (min-width: 960px) and (max-height: 850px) {
+  .live .live-head {
+    margin-bottom: 0;
+  }
+  .live .sections {
+    top: 48px;
+  }
+}
+@media (min-width: 1440px) {
+  .live .foot .note-source select {
+    width: 320px;
+    max-width: 100%;
+  }
+}
+@media (max-width: 650px) {
+  .outline-preview .selection-footer .toggle-sections {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .source-change,
+  .earlier[open] .past {
+    animation: status-arrival 160ms ease-out;
+  }
+}

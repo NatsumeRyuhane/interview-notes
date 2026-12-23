@@ -1,0 +1,4 @@
+**
+!backend/app/**/*.py
+!backend/pyproject.toml
+!backend/uv.lock

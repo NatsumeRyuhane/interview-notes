@@ -1,0 +1,584 @@
+/* Keep the two sign-in paths visually distinct, even before a workspace exists. */
+.identity-form > h1 {
+  margin-bottom: 24px;
+}
+.invite-entry {
+  border-top: 1px solid var(--line);
+  padding: var(--gutter);
+  background: #fafafa;
+}
+.invite-entry > svg {
+  display: none;
+}
+.invite-entry h2 {
+  font-size: 16px;
+}
+.invite-entry a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 32px;
+  margin-top: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.invite-entry a:hover {
+  text-decoration: underline;
+}
+.sign-in .actions .primary,
+.sign-in .actions small {
+  width: 100%;
+}
+.review-caption {
+  display: block;
+  margin-top: 8px;
+}
+.review-match {
+  margin-left: auto;
+}
+.review-match .link {
+  min-height: 32px;
+  padding-block: 0;
+}
+.exchange .note-list > small {
+  display: block;
+  margin-top: 8px;
+}
+.modal-controls {
+  flex: none;
+}
+.modal-controls .lite {
+  width: 40px;
+  padding: 0;
+}
+input[type='search']::-webkit-search-cancel-button {
+  filter: grayscale(1);
+}
+.job-filters {
+  margin-block: 16px;
+}
+.job-filters .search {
+  margin: 0;
+  flex: 1;
+  min-width: 0;
+  max-width: 480px;
+}
+.job-filters small {
+  white-space: nowrap;
+}
+@media (max-width: 650px) {
+  .filters .link {
+    grid-column: 1 / -1;
+    justify-self: end;
+  }
+  .person .role-link {
+    font-weight: 400;
+  }
+  .modal-head:has(.modal-controls .link) {
+    flex-wrap: wrap;
+  }
+  .modal-head .modal-controls {
+    margin-left: auto;
+  }
+}
+.directory-columns,
+.posting-columns,
+.posting-total:not(.active),
+.question-number,
+.round-link,
+.profile-summary > .avatar {
+  display: none;
+}
+.empty strong {
+  color: var(--ink);
+  font-weight: 550;
+}
+
+@media (min-width: 1000px) {
+  .panel.sign-in {
+    max-width: 800px;
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    margin-block: max(24px, 12vh) 24px;
+  }
+  .identity-form,
+  .invite-entry {
+    padding: 24px;
+  }
+  .identity-form {
+    align-self: center;
+  }
+  .identity-form h1 {
+    font-size: 24px;
+  }
+  .identity-form .actions {
+    gap: 16px;
+  }
+  .invite-entry {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    border-top: 0;
+    border-left: 1px solid var(--line);
+  }
+  .invite-entry > svg {
+    display: block;
+    width: 32px;
+    height: 32px;
+    color: var(--green);
+    margin-bottom: 16px;
+  }
+  .invite-entry h2 {
+    font-size: 18px;
+  }
+
+  /* A single list surface keeps columns aligned across archived groups. */
+  .directory-groups {
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    overflow: clip;
+  }
+  .directory-groups .panel {
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    overflow: visible;
+  }
+  .directory-groups .panel + .panel {
+    border-top: 1px solid var(--line);
+  }
+  .directory-groups .archive summary {
+    font-size: 14px;
+    font-weight: 550;
+    color: var(--muted);
+    border-radius: 0;
+  }
+  .directory-groups .archive summary:hover {
+    background: none;
+    color: var(--green);
+  }
+  .directory-groups .archive[open] summary {
+    color: var(--ink);
+  }
+  .directory-groups .roster h2 {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  .directory-groups .roster h2 small {
+    margin: 0;
+  }
+  .directory-title + .filters,
+  .filters + .directory-groups {
+    margin-top: 16px;
+  }
+  .directory-title + .filters {
+    margin-bottom: 16px;
+  }
+  .filters .search {
+    flex-basis: 320px;
+    max-width: 480px;
+    margin-right: auto;
+  }
+  .filters select {
+    min-width: 136px;
+    max-width: 25%;
+  }
+  .filters .link {
+    flex: none;
+  }
+  .directory-columns,
+  .directory-groups .person {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 5fr) minmax(192px, 2fr);
+    gap: 16px;
+    align-items: center;
+    padding: 8px;
+  }
+  .directory-columns,
+  .posting-columns {
+    font-size: 13px;
+    color: var(--muted);
+    font-weight: 500;
+    background: var(--canvas);
+    border-radius: 8px;
+  }
+  .directory-groups .person {
+    border: 0;
+    border-radius: 8px;
+  }
+  .directory-groups .person + .person {
+    border-top: 1px solid var(--line);
+    border-radius: 0;
+  }
+  .directory-groups .person:is(:hover, :focus-within),
+  .postings .posting:is(:hover, :focus-visible) {
+    background: var(--canvas);
+  }
+  .person .candidate-name,
+  .person .role-link {
+    padding: 0;
+    gap: 8px;
+    font-size: 14px;
+    background: none;
+  }
+  .person .candidate-name {
+    font-size: 15px;
+    font-weight: 600;
+  }
+  .person .role-link {
+    font-weight: 400;
+    color: #444;
+  }
+  .person .candidate-name:hover,
+  .person .role-link:hover {
+    background: none;
+    color: var(--green);
+  }
+
+  /* The last chevron opens the listed interview. The name opens the candidate. */
+  .candidate-name svg {
+    display: none;
+  }
+  .person .round-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0;
+    background: transparent;
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--muted);
+  }
+  .person a.round-link {
+    position: relative;
+  }
+  .person a.round-link:is(:hover, :focus-visible, .started) {
+    color: var(--green);
+    background: transparent;
+    font-weight: 550;
+  }
+  .person a.round-link:hover span {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .person .round-link svg {
+    width: 16px;
+    height: 16px;
+    color: inherit;
+  }
+  .person .round-link svg:last-child {
+    margin-left: auto;
+  }
+  .directory-groups .empty,
+  .postings .empty {
+    min-height: 208px;
+    align-content: center;
+  }
+
+  /* Reuse the directory rhythm for jobs and their workload. */
+  .postings {
+    padding-block: 16px;
+  }
+  .posting-columns,
+  .postings .posting {
+    display: grid;
+    grid-template-columns: 32px minmax(0, 1fr) repeat(3, minmax(88px, 12%)) 24px;
+    align-items: center;
+    gap: 8px;
+    padding: 8px;
+  }
+  .posting-columns span:first-child {
+    grid-column: 1 / 3;
+  }
+  .postings .posting {
+    min-height: 56px;
+    font-size: 14px;
+  }
+  .posting-columns span:not(:first-child),
+  .postings .posting .posting-total {
+    display: block;
+    text-align: center;
+  }
+  .posting-total.active {
+    color: var(--ink);
+    font-weight: 550;
+  }
+  /* Preserve the status in each link's accessible name. */
+  .posting-total span {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .back {
+    min-height: 32px;
+    margin-bottom: 8px;
+    padding: 0;
+    color: var(--muted);
+  }
+
+  /* Keep the role and materials visible while entering a résumé. */
+  .profile-editor {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: 24px;
+    align-items: start;
+  }
+  .profile-editor h1,
+  .profile-editor .notice,
+  .profile-editor .actions {
+    grid-column: 1 / -1;
+  }
+  .profile-editor .profile-fields {
+    grid-template-columns: 1fr;
+    margin: 0;
+    gap: 20px;
+  }
+  .profile-editor .profile-fields select {
+    text-overflow: ellipsis;
+  }
+  .profile-editor .profile-fields .row {
+    margin-top: 8px;
+    justify-content: flex-start;
+  }
+  .profile-editor .profile-fields .link {
+    min-height: 32px;
+    padding: 0 8px;
+  }
+  .profile-editor .resume textarea {
+    height: clamp(304px, 44vh, 560px);
+  }
+  .profile-editor .actions {
+    border-top: 1px solid var(--line);
+    padding-top: 16px;
+    margin-top: 0;
+  }
+  .profile-editor .actions small {
+    max-width: 62%;
+  }
+  .profile-summary {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .profile-summary > .avatar {
+    display: grid;
+    height: 48px;
+    width: 48px;
+    font-weight: 600;
+    font-size: 20px;
+    border-radius: 12px;
+  }
+  .profile-summary p {
+    margin: 0;
+  }
+  .documents {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    align-items: start;
+  }
+  .documents details {
+    background: var(--canvas);
+    border-radius: 8px;
+  }
+  .documents summary {
+    padding: 8px 16px;
+  }
+  .documents summary small {
+    float: right;
+  }
+  .documents .source {
+    max-height: 44vh;
+    overflow: auto;
+    padding: 0 16px;
+    color: var(--ink);
+  }
+  .round-header .divider {
+    display: none;
+  }
+  .round-header .documents {
+    margin-top: 16px;
+  }
+  .round-info {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+  }
+  .round-info p {
+    margin: 0;
+  }
+  .round-info .phase {
+    min-width: 64px;
+    text-align: center;
+  }
+  .round-header > details {
+    margin-top: 8px;
+  }
+  .rounds > p {
+    border-top: 1px solid var(--line);
+    padding-top: 16px;
+    margin-top: 16px;
+  }
+
+  /* Read the original question alongside independently attributed notes. */
+  .review-toolbar {
+    position: sticky;
+    z-index: 1;
+    top: 0;
+    background: white;
+    margin-top: -8px;
+    padding-block: 8px;
+    border-bottom: 1px solid var(--line);
+  }
+  .review-caption + .review-thread {
+    border-top: 0;
+    margin-top: 0;
+  }
+  .review-thread {
+    scroll-margin-top: 64px;
+  }
+  .review-thread :is(summary, .recorded) {
+    scroll-margin-top: 64px;
+  }
+  .review-thread .exchange {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    margin: 0;
+    padding: 16px 0;
+    background: none;
+    border-radius: 0;
+  }
+  .exchange + .exchange {
+    border-top: 1px solid var(--line);
+  }
+  .review-thread > h3 {
+    font-size: 15px;
+  }
+  .question-copy {
+    position: relative;
+    padding-left: 40px;
+  }
+  .question-number {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 24px;
+    font-size: 13px;
+    font-weight: 550;
+    color: var(--muted);
+    background: var(--canvas);
+    border-radius: 6px;
+  }
+  .review:has(.review-match) .exchange:has(.recorded) .question-number {
+    color: white;
+    background: var(--green);
+  }
+  .note-list .recorded {
+    background: var(--canvas);
+    margin-top: 0;
+  }
+  .note-list .recorded + .recorded {
+    margin-top: 8px;
+  }
+  .note-list .recorded > small strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+}
+
+.material h3 {
+  font-size: 15px;
+  margin: 16px 0 8px;
+}
+.material p {
+  color: var(--ink);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.material .bullet {
+  padding-left: 16px;
+  position: relative;
+}
+.material .bullet::before {
+  content: '';
+  position: absolute;
+  top: 0.7em;
+  left: 0;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--muted);
+}
+
+.profile-details {
+  gap: 16px 24px;
+}
+.profile-preview:has(:popover-open) > button {
+  color: var(--green);
+  background: var(--canvas);
+}
+.profile-preview [popover] {
+  width: min(592px, 100vw - 32px);
+  padding: 0;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgb(0 0 0 / 14%);
+}
+.profile-preview .row {
+  padding: 8px 16px 8px 24px;
+  border-bottom: 1px solid var(--line);
+}
+.profile-preview .link {
+  color: var(--muted);
+  width: 40px;
+}
+.profile-preview .source {
+  max-height: min(60dvh, 640px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  margin: 0;
+  padding: 16px 24px 24px;
+  outline-offset: -4px;
+}
+.profile-preview .material > :first-child {
+  margin-top: 0;
+}
+/* Keep both documents at the same reading position. Center them on small screens. */
+@supports (top: anchor(bottom)) {
+  @media (min-width: 960px) and (min-height: 480px) {
+    .profile-details > .flex {
+      anchor-name: --profile-materials;
+    }
+    .profile-preview [popover] {
+      position-anchor: --profile-materials;
+      inset: max(16px, anchor(bottom) + 8px) auto 16px clamp(16px, anchor(left), 100vw - 608px);
+      margin: 0;
+      height: auto;
+      max-height: max-content;
+    }
+    .profile-preview :popover-open {
+      display: flex;
+      flex-direction: column;
+    }
+    .profile-preview .row {
+      flex: none;
+    }
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .profile-preview :popover-open {
+    animation: open-panel 140ms ease-out;
+  }
+}
